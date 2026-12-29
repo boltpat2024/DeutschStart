@@ -1,16 +1,10 @@
-# DeutschStart iPhone Web-App (online)
+# DeutschStart · Version 2
 
-## Veröffentlichen
-Alle Dateien dieses Ordners zusammen in das Stammverzeichnis eines HTTPS-fähigen statischen Webhostings hochladen (z.B. Azure Static Web Apps oder GitHub Pages). `index.html` ist die Startseite. Die `manifest.webmanifest` und PNG-Dateien müssen über dieselbe Domain erreichbar sein.
+10 Lektionen (5 bisherige + 5 neue), 50 Wörter und Sätze, russische Benutzeroberfläche, iPhone-optimiertes Layout, Quiz und Browser-Sprachausgabe.
 
-## Auf dem iPhone installieren
-1. Die veröffentlichte HTTPS-Adresse in Safari öffnen.
-2. Teilen > Zum Home-Bildschirm hinzufügen wählen.
-3. Namen DeutschStart bestätigen und hinzufügen.
-4. Das neue Symbol auf dem Home-Bildschirm öffnen.
+## Update auf GitHub Pages
+Alle sechs Dateien im Repository `boltpat2024/DeutschStart` im Hauptverzeichnis ersetzen. Änderungen committen. GitHub Pages veröffentlicht die neue Version automatisch. Keine neue Pages-Konfiguration nötig.
 
-## Inhalte
-Fünf russisch erklärte A1-Lektionen, 25 Wendungen, deutsche Sprachausgabe über die Browser-Stimmen, Multiple-Choice-Tests und lokal gespeicherter Lernfortschritt.
+Der Fortschritt wird wie bisher im lokalen Browser gespeichert (`deutschstart_completed`). Die bisherigen Lektionen 1–5 behalten ihre IDs.
 
-## Wichtig
-Die App ist **online-only** konzipiert: Es gibt keinen Service Worker und keinen Offline-Cache. iOS kann dennoch browserinterne Caches verwenden. Eine aktive Internetverbindung wird für den regulären Aufruf benötigt. Die Sprachstimmen hängen von iOS ab. Es gibt noch keine Anmeldung, Datenbank oder Mikrofon-Auswertung.
+Keine Offline-Funktion, kein Service Worker, kein Login.
