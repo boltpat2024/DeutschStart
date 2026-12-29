@@ -1,25 +1,26 @@
-# DeutschStart 1.5.0: KI-Gesprächstrainer
+# DeutschStart 1.5.2 - Diagnosemodul und Logging
 
-Bestehende Module 1-4 bleiben erhalten. Modul 5 ergänzt freie Gespräche und individuelle Korrekturen auf Russisch. Die Web-App bleibt auf GitHub Pages, der API-Schlüssel liegt **nicht** im Browser, sondern als Cloudflare-Worker-Secret.
+Dieses Update ergänzt die bestehende DeutschStart-Web-App um eine separate Diagnose-Seite und einen Worker mit strukturierten, datensparsamen Logs. **Die bisherige `index.html` bleibt unverändert**, alle Lektionen und die KI-Chat-Oberfläche bleiben erhalten. Es gibt keinen neuen API-Anbieter.
 
-## 1. Backend bereitstellen
-1. Kostenloses Cloudflare-Konto erstellen, Bereich **Workers & Pages** öffnen, einen Worker `deutschstart-ai` anlegen.
-2. Inhalt von `backend/worker.js` als Worker-Code einfügen und deployen. Alternativ Wrangler CLI im `backend`-Ordner nutzen: `npx wrangler login`, `npx wrangler deploy`.
-3. Unter Worker > Settings > Variables and Secrets zwei **Secrets** anlegen: `OPENAI_API_KEY` (eigener API-Schlüssel) und `ACCESS_CODE` (langes zufälliges Zugangspasswort). Niemals in GitHub einchecken!
-4. Worker-URL notieren, etwa `https://deutschstart-ai.<subdomain>.workers.dev`.
-5. In der Web-App diese Worker-URL und den Zugangscode eingeben. Der Code wird nicht im Local Storage gespeichert.
-6. Falls das verwendete Modell nicht verfügbar ist, `AI_MODEL` als normale Worker-Variable auf ein in deinem OpenAI-Konto verfügbares Responses-kompatibles Modell umstellen.
+## Installation
+1. Im Cloudflare Dashboard `Workers & Pages > deutschstart-ai > Edit code` öffnen. Vorhandenen Code vollständig durch `worker.js` ersetzen, **Deploy**.
+2. Unter `Settings > Bindings` das **Workers AI** Binding mit Namen `AI` prüfen/erstellen. Unter `Variables and Secrets` den Secret `ACCESS_CODE` setzen. Einen zuvor in Logs offengelegten Code unbedingt rotieren.
+3. In Cloudflare unter `Observability > Logs` Logging aktivieren. Die Wrangler-Konfiguration enthält `[observability] enabled = true` für CLI-Deployments.
+4. Nur `diagnose.html` ins Hauptverzeichnis des öffentlichen GitHub-Repositories `boltpat2024/DeutschStart` hochladen und committen. `worker.js`, `wrangler.toml` und Secrets **nicht** als Webseite hochladen.
+5. Diagnose öffnen: `https://boltpat2024.github.io/DeutschStart/diagnose.html`. Worker-Adresse ist vorbelegt. Neuen Zugangscode eingeben. Zuerst **Verbindung und Binding prüfen**, danach **KI-Modell testen**.
+6. **Bereinigtes Diagnoseprotokoll herunterladen** erzeugt eine JSON-Datei ohne Zugangscode, Chatnachrichten oder IP-Adresse. Die Request-ID kann mit den Cloudflare Logs korreliert werden.
 
-## 2. Frontend aktualisieren
-Die Dateien `index.html`, `manifest.webmanifest`, `icon-180.png`, `icon-192.png`, `icon-512.png` und optional `README.md` im öffentlichen Repository `boltpat2024/DeutschStart` ersetzen. **Den Ordner `backend` nicht als Website-Frontend verwenden.** Die `worker.js` enthält keine Schlüssel, gehört aber zum separat betriebenen Worker.
+## Optional: Link auf der Startseite
+Im bestehenden `index.html` direkt vor `</main>` einfügen:
+`<p><a href="diagnose.html">🩺 Diagnose und Logs (Version 1.5.2)</a></p>`
 
-## 3. Test
-Startseite öffnen und `Версия приложения: 1.5.0` prüfen. Unten Modul 5 öffnen, Worker-Adresse und Zugangscode eintragen, Thema wählen und **Начать разговор**. Danach auf Deutsch antworten. Russische Korrektur erscheint unter der deutschen Antwort. Auf dem iPhone Spracheingabe nur, wenn Safari/iOS sie unterstützt; sonst Text oder iOS-Tastaturdiktat verwenden.
+## Fehlercodes
+- `401 ACCESS_DENIED`: Zugangscode falsch.
+- `503 ACCESS_CODE_MISSING`: Secret fehlt.
+- `503 AI_BINDING_MISSING`: AI-Binding fehlt oder heisst nicht `AI`.
+- `502 AI_RUN_FAILED`: Modellaufruf fehlgeschlagen. Request-ID in Cloudflare Logs suchen, Kontingent und Modellberechtigung prüfen.
+- `502 MODEL_JSON_INVALID` oder `MODEL_FIELDS_MISSING`: Antwortformat des Modells unpassend.
+- Netzwerkfehler: HTTPS-Adresse, CORS, Erreichbarkeit und Browser-Konsole prüfen.
 
-## Betrieb, Sicherheit und Kosten
-- GitHub Pages und Cloudflare Workers haben kostenlose Nutzungsoptionen, aber die **OpenAI API verursacht nutzungsabhängige Kosten** und benötigt ein eigenes API-Konto mit Abrechnung.
-- `ACCESS_CODE` ist eine einfache Zugangsschranke für eine kleine private Lerngruppe, **kein vollständiges Benutzermanagement**. Für öffentliche Nutzung: Cloudflare Turnstile, echtes Login, Rate Limiting und Kostenlimits ergänzen.
-- Der Worker akzeptiert Browseranfragen nur von `https://boltpat2024.github.io`; dies ist keine starke Authentifizierung, daher zusätzlich Zugangscode und Limits verwenden.
-- Keine persistente Gesprächsspeicherung in der App. Die letzten 12 Chat-Nachrichten werden zur Kontextbildung mitgesendet; der KI-Anbieter verarbeitet diese Daten. Keine vertraulichen Inhalte eingeben.
-- Spracheingabe erfolgt über Browser-Spracherkennung und kann extern verarbeitet werden. Textkorrektur ist **keine phonetische Aussprachebewertung**.
-- Vorherige Fortschrittsdaten unter `deutschstart_completed` bleiben im selben Browser erhalten.
+## Datenschutz und Grenzen
+Die Diagnose-Seite speichert nichts dauerhaft und exportiert keine Secrets. Cloudflare selbst kann in automatisch erfassten Request-Logs Header protokollieren; deshalb **niemals vollständige Rohlogs teilen**. Vor Weitergabe Logeinträge auf Tokens, IP-Adressen und personenbezogene Inhalte prüfen. Kein echtes Cloudflare-Deployment oder iPhone-Test wurde durchgeführt.
