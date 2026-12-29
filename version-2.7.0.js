@@ -1,0 +1,1 @@
+(()=>{'use strict';function init(){document.title=document.title.replace(/2\.6\.0/g,'2.7.0');document.querySelectorAll('.version,footer').forEach(e=>{e.textContent=e.textContent.replace(/2\.6\.0/g,'2.7.0')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
