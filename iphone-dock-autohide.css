@@ -1,0 +1,17 @@
+/* iPhone: keep a single compact row, scroll horizontally, hide when scrolling down. */
+@media(max-width:899px){
+  #dsMobileBar{
+    display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
+    justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;
+    max-height:none!important;min-height:0!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    transition:transform .24s ease,opacity .24s ease!important;
+    will-change:transform;
+  }
+  #dsMobileBar button[data-target]{flex-shrink:0!important;white-space:nowrap!important}
+  #dsMobileBar.ds-dock-auto-hidden{
+    transform:translate3d(0,calc(100% + 16px),0)!important;
+    opacity:0!important;pointer-events:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){#dsMobileBar{transition:none!important}}
