@@ -1,0 +1,7 @@
+@media(max-width:899px){
+  #dsMobileBar button.ds-iphone-icon-hidden{display:none!important;visibility:hidden!important;}
+}
+#dsIphoneIconSettings{margin-top:16px;padding:16px;border:1px solid #aabacb;border-radius:14px}
+#dsIphoneIconSettings .ds-iphone-options{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0}
+#dsIphoneIconSettings .ds-iphone-options label{display:flex;align-items:center;gap:7px;min-width:120px}
+#dsIphoneIconSettings button{margin:5px;padding:10px 14px;border:1px solid #8caec8;border-radius:10px;background:#e8f3fc;color:#143956;font-weight:600}
