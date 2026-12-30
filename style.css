@@ -2,3 +2,6 @@
 
 /* 3.0.1: small-screen safety and legibility */
 html,body{max-width:100%;overflow-x:clip}button,select,input,textarea{touch-action:manipulation}nav button{overflow-wrap:anywhere}#ds-tr-box{max-width:calc(100vw - 24px)}@media(max-width:420px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.phrase{overflow-wrap:anywhere}}
+
+/* 3.2.0 additional design layout controls */
+.wrap{max-width:var(--layout-width,1120px)}.card{text-align:var(--layout-align,left)}html[data-spacing="compact"] .card{padding:12px;margin-bottom:12px}html[data-spacing="large"] .card{padding:36px;margin-bottom:28px}@media(max-width:650px){html[data-spacing="large"] .card{padding:20px}}
