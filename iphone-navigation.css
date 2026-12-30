@@ -21,3 +21,9 @@
 @media(min-width:721px){#dsMobileBar{left:50%;right:auto;transform:translateX(-50%);width:min(92vw,850px);border:1px solid #c9dce8;border-radius:22px 22px 0 0;justify-content:center}#dsMobileBar button{flex:1 0 90px;font-size:12px}body{padding-bottom:110px}}
 
 @media(max-width:720px){#dsMobileBar{justify-content:flex-start}}
+
+#dsSettingsMenu[hidden]{display:none!important}
+#dsSettingsMenu{position:fixed;z-index:9991;bottom:calc(83px + env(safe-area-inset-bottom,0px));right:12px;display:grid;gap:6px;min-width:180px;padding:10px;border-radius:16px;background:#fff;color:#173c60;border:1px solid #c9dce8;box-shadow:0 8px 28px #12395b45}
+#dsSettingsMenu button{min-height:46px;text-align:left;border:0;border-radius:10px;background:#edf5fc;color:#173c60;padding:10px;font:600 14px system-ui}
+@media(min-width:721px){#dsSettingsMenu{right:max(16px,calc((100vw - 850px)/2))}}
+@media(prefers-color-scheme:dark){#dsSettingsMenu{background:#1a2c3e;color:#fff;border-color:#40556a}#dsSettingsMenu button{background:#30485f;color:#fff}}
