@@ -1,17 +1,11 @@
-# DeutschStart 3.4.0 – Deutsch/Russisch + erweiterter Design-Editor
+# DeutschStart 3.5.0 – Design-Editor Plus
 
-## Funktionen
-- Sprachschalter Deutsch / Русский über der Navigation. Auswahl wird lokal gespeichert.
-- Deutsch für hinterlegte Menüs, Schaltflächen, Felder und bekannte dynamische Statusmeldungen.
-- Erweiterter Design-Editor: Hintergrund, Karten, Text, Kopfzeile, Überschriften, Rahmen, Zeilenhöhe, Rundungen, Schatten, Navigation, Button-Schriftstärke, Hell/Dunkel, Inhaltsbreite, Ausrichtung, Abstände, Schrift und Akzentfarbe.
-- Design als JSON exportieren/importieren oder zurücksetzen. Einstellungen lokal im Browser.
-- Bestehende Lektionen, Übungen, Grammatik, Lernplan, KI-Dialog, Audio, Diagnose, Zugangscode, Übersetzungs-Popup und PWA-Icons bleiben erhalten.
+Neu im Designbereich: fünf Designvorlagen (Klassisch, Ozean, Wald, Warm, Kontrast), fixierbare Navigation, Schaltflächengrössen, Überschriftengrössen, Kartenabstände, Lesemodus und Zurücksetzen. Bestehende Designfunktionen (Farben, Schriften, Karten, Schatten, Hell/Dunkel, Export/Import) und Sprachschalter Deutsch/Russisch bleiben erhalten. Einstellungen werden im Browser gespeichert.
 
 ## Installation
 1. GitHub-Repository `boltpat2024/DeutschStart` sichern.
-2. Alle Dateien aus `site/` in das Root des GitHub-Pages-Repositories hochladen, gleichnamige ersetzen, `Commit changes`.
-3. Seite neu laden. Oben `🌐 Sprache / Язык` auswählen; unter `🎨 Design` die zusätzlichen Einstellungen öffnen.
-4. Cloudflare Worker nicht ersetzen. Der freie Übersetzer benötigt weiterhin `POST /translate`. Telegram-Bot bleibt separat.
+2. Alle Dateien aus `site/` in das Root-Verzeichnis hochladen, vorhandene Dateien ersetzen und `Commit changes` ausführen.
+3. Webseite neu laden, `🎨 Design` öffnen und neue Einstellungen testen.
 
-## Grenzen
-Die Sprachumschaltung deckt feste und bekannte dynamische Oberflächentexte ab. Unbekannte russische Inhalte, freie KI-Antworten und Vokabelübersetzungen werden nicht automatisch vollständig übersetzt. Ein Browser- oder iPhone-Livetest wurde nicht durchgeführt. JavaScript-Syntax, HTML-Verweise und ZIP-Integrität wurden geprüft.
+## Hinweise
+Designvorlagen wirken auf Kopfzeile, Schaltflächen und Hintergrund; manuell gewählte andere Farben können weiterhin wirken. Die Designvorlagen werden separat gespeichert und nicht vom älteren JSON-Export erfasst. Die Sprachumschaltung deckt bekannte Oberflächentexte ab, nicht automatisch jeden freien russischen Text. Cloudflare Worker und Telegram-Bot wurden nicht verändert. Ein Live-Test auf iPhone und Desktop steht aus.
