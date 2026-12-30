@@ -1,0 +1,4 @@
+.hn-controls{border:1px solid #aebdc9;border-radius:14px;padding:15px;margin-top:16px}
+.hn-controls legend{font-weight:700;padding:0 8px}.hn-controls label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}.hn-controls input[type=number]{max-width:110px;padding:8px;border-radius:8px;border:1px solid #9baeba}
+#hn-toggles{display:flex;flex-wrap:wrap;gap:8px 16px}#hn-toggles label{justify-content:flex-start;min-width:110px}
+#hn-save{padding:10px 14px;border:1px solid #8caec8;border-radius:10px;background:#e8f3fc;color:#143956;font-weight:700}
