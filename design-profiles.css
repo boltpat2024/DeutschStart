@@ -9,3 +9,7 @@ html[data-ds-profile] button.primary,html[data-ds-profile] .btn-primary{backgrou
 .dsp-editor input[type=color]{width:66px;height:38px;padding:2px}.dsp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
 .dsp-actions button,.dsp-import{padding:10px 12px;border-radius:10px;border:1px solid #8caec8;background:#e8f3fc;color:#143956;cursor:pointer;font:600 14px system-ui}
 .dsp-import input{max-width:160px;font-size:11px}.dsp-editor #dsp-status{min-height:1.4em}
+
+/* Startseiten-Navigationsbalken, separat nach Geraeteprofil */
+@media(min-width:900px){html[data-ds-profile] #nav{min-height:var(--dsp-barHeight)!important}html[data-ds-profile] #nav button[data-tab]{min-height:var(--dsp-barHeight)!important;min-width:var(--dsp-barButton)!important}}
+@media(max-width:899px){html[data-ds-profile] #dsMobileBar button{min-height:var(--dsp-barHeight)!important;flex:0 0 var(--dsp-barButton)!important}html[data-ds-profile] body{padding-bottom:calc(var(--dsp-barHeight) + 45px + env(safe-area-inset-bottom,0px))!important}}
