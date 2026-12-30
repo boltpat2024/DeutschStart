@@ -27,3 +27,17 @@
 #dsSettingsMenu button{min-height:46px;text-align:left;border:0;border-radius:10px;background:#edf5fc;color:#173c60;padding:10px;font:600 14px system-ui}
 @media(min-width:721px){#dsSettingsMenu{right:max(16px,calc((100vw - 850px)/2))}}
 @media(prefers-color-scheme:dark){#dsSettingsMenu{background:#1a2c3e;color:#fff;border-color:#40556a}#dsSettingsMenu button{background:#30485f;color:#fff}}
+/* Desktop: classic editable workspace with original navigation visible. */
+@media (min-width: 900px) {
+  #nav {display:flex!important; flex-wrap:wrap; gap:8px; position:relative; visibility:visible!important; opacity:1!important; pointer-events:auto!important;}
+  #nav button {display:inline-flex!important; align-items:center; justify-content:center; min-height:42px; padding:9px 15px; border-radius:12px; cursor:pointer;}
+  .ds-nav-scroll {display:block!important; overflow:visible!important;}
+  #dsMobileBar, #dsSettingsMenu {display:none!important;}
+  body {padding-bottom:24px!important;}
+}
+/* iPhone and small tablets: bottom dock only, no duplicate top module buttons. */
+@media (max-width: 899px) {
+  #nav, .ds-nav-scroll {display:none!important;}
+  #dsMobileBar {display:flex!important;left:0;right:0;transform:none;width:auto;border-radius:0;justify-content:flex-start;}
+  body {padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;}
+}
