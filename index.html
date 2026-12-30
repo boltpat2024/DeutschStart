@@ -1,1 +1,357 @@
-<!doctype html><html lang="ru"><link rel="stylesheet" href="mobile-shell.css"><link rel="stylesheet" href="iphone-navigation.css"><link rel="stylesheet" href="design-profiles.css"><link rel="stylesheet" href="header-nav-options.css"><link rel="stylesheet" href="diagnose-export.css"><link rel="stylesheet" href="iphone-icons-fix.css"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153e68"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css"><title>DeutschStart 3.7.1</title><link rel="stylesheet" href="header-nav-options.css"></head><body><header><div class="wrap"><h1>🇩🇪 DeutschStart</h1><p>Учите немецкий с объяснениями на русском</p><span class="badge">Версия приложения: 3.7.1</span></div></header><main class="wrap"><div class="language-switch"><label for="siteLanguage">🌐 Sprache / Язык</label><select id="siteLanguage" aria-label="Sprache wählen"><option value="ru">Русский</option><option value="de">Deutsch</option></select></div><nav id="nav" aria-label="Навигация"><button data-tab="lessons">📚 Уроки</button><button data-tab="practice">🧩 Практика</button><button data-tab="grammar">📐 Грамматика</button><button data-tab="plan">🗓️ План</button><button data-tab="chat">🤖 ИИ-диалог</button><button data-tab="diagnose">🛠 Диагностика</button><button data-tab="design">🎨 Дизайн</button></nav><section id="lessons" class="card"><h2>Уроки A1</h2><label for="lesson">Выберите тему</label><select id="lesson"></select><div id="phrases"></div></section><section id="practice" class="card hidden"><h2>Практика</h2><label for="practiceLesson">Урок</label><select id="practiceLesson"></select><p id="practiceScore"></p><p id="question"></p><div id="choices" class="actions"></div><p id="feedback" aria-live="polite"></p><button id="next">Следующий вопрос →</button></section><section id="grammar" class="card hidden"><h2>Грамматика A1</h2><label for="grammarTopic">Тема</label><select id="grammarTopic"><option value="articles">Артикли</option><option value="cases">Падежи</option><option value="verbs">Глаголы</option><option value="order">Порядок слов</option></select><p id="grammarScore"></p><p id="grammarQuestion"></p><div id="grammarChoices" class="actions"></div><p id="grammarFeedback" aria-live="polite"></p><button id="grammarNext">Следующий вопрос →</button></section><section id="plan" class="card hidden"><h2>Индивидуальный план</h2><p>План строится на основе результатов грамматики.</p><label for="days">Длительность</label><select id="days"><option>7</option><option>14</option><option>28</option></select><button id="makePlan">Обновить план</button><div id="planItems"></div></section><section id="chat" class="card hidden"><h2>ИИ-диалог</h2><label for="topic">Ситуация</label><select id="topic"><option value="introductions">Знакомство</option><option value="restaurant">Ресторан</option><option value="shopping">Покупки</option><option value="directions">Дорога</option><option value="doctor">Врач</option><option value="free">Свободная беседа</option></select><div id="conversation" aria-live="polite"></div><label for="answer">Ваш ответ по-немецки</label><textarea id="answer" placeholder="Guten Tag! Wie geht es Ihnen?"></textarea><div class="actions"><button id="send">Отправить</button><button id="clear" class="secondary">Новый диалог</button></div><p id="chatStatus" aria-live="polite"></p></section><section id="diagnose" class="card hidden"><h2>Диагностика и доступ</h2><label for="endpoint">Cloudflare Worker URL</label><input id="endpoint" type="url" value="https://deutschstart-ai.bolt-bf4.workers.dev"><label for="access">ACCESS_CODE</label><input id="access" type="password" autocomplete="off"><label class="inline"><input id="remember" type="checkbox"> Сохранить код в этом браузере</label><div class="actions"><button id="saveAccess">Сохранить настройки</button><button id="forget" class="secondary">Удалить код</button><button id="health">Проверить сервер</button><button id="aiTest">Проверить ИИ</button><button id="export">Скачать журнал</button></div><pre id="diagStatus" aria-live="polite"></pre></section><section id="design" class="card hidden"><h2>Настройки дизайна</h2><label for="accent">Цвет кнопок</label><input type="color" id="accent" value="#176b9b"><label for="font">Шрифт</label><select id="font"><option value="system-ui">Системный</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option><option value="Georgia">Georgia</option></select><label for="size">Размер шрифта</label><select id="size"><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></select><label for="layoutWidth">Ширина содержимого</label><select id="layoutWidth"><option value="850">850 px</option><option value="1120">1120 px</option><option value="650">650 px</option></select><label for="layoutAlign">Выравнивание</label><select id="layoutAlign"><option value="left">Слева</option><option value="center">По центру</option></select><label for="spacing">Отступы</label><select id="spacing"><option value="normal">Обычные</option><option value="compact">Компактные</option><option value="large">Большие</option></select><button id="resetDesign">Сбросить</button></section></main><footer>DeutschStart 3.7.1 · GitHub Pages</footer><script src="app.js" defer></script><script src="learning-studio.js" defer></script><script src="translate-popup.js" defer></script><script src="layout-settings.js" defer></script><script src="language-switch.js" defer></script><script src="advanced-design.js" defer></script><script src="design-extras.js" defer></script><script src="section-order.js" defer></script><script src="design-save.js" defer></script><script src="mobile-shell.js" defer></script><script src="iphone-navigation.js" defer></script><script src="design-profiles.js" defer></script><script src="header-nav-options.js" defer></script><script src="header-nav-options.js" defer></script><script src="diagnose-export.js" defer></script><script src="iphone-icons-fix.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+ <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#153e68" name="theme-color"/>
+  <link href="manifest.webmanifest" rel="manifest"/>
+  <link href="icon-180.png" rel="apple-touch-icon"/>
+  <title>
+   DeutschStart 3.7.1
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="iphone-navigation.css" rel="stylesheet"/>
+  <link href="design-profiles.css" rel="stylesheet"/>
+  <link href="header-nav-options.css" rel="stylesheet"/>
+  <link href="diagnose-export.css" rel="stylesheet"/>
+  <link href="iphone-icons-fix.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="wrap">
+    <h1>
+     🇩🇪 DeutschStart
+    </h1>
+    <p>
+     &Ucy;&chcy;&icy;&tcy;&iecy; &ncy;&iecy;&mcy;&iecy;&tscy;&kcy;&icy;&jcy; &scy; &ocy;&bcy;&hardcy;&yacy;&scy;&ncy;&iecy;&ncy;&icy;&yacy;&mcy;&icy; &ncy;&acy; &rcy;&ucy;&scy;&scy;&kcy;&ocy;&mcy;
+    </p>
+    <span class="badge">
+     &Vcy;&iecy;&rcy;&scy;&icy;&yacy; &pcy;&rcy;&icy;&lcy;&ocy;&zhcy;&iecy;&ncy;&icy;&yacy;: 3.7.1
+    </span>
+   </div>
+  </header>
+  <main class="wrap">
+   <div class="language-switch">
+    <label for="siteLanguage">
+     🌐 Sprache / &YAcy;&zcy;&ycy;&kcy;
+    </label>
+    <select aria-label="Sprache w&auml;hlen" id="siteLanguage">
+     <option value="ru">
+      &Rcy;&ucy;&scy;&scy;&kcy;&icy;&jcy;
+     </option>
+     <option value="de">
+      Deutsch
+     </option>
+    </select>
+   </div>
+   <nav aria-label="&Ncy;&acy;&vcy;&icy;&gcy;&acy;&tscy;&icy;&yacy;" id="nav">
+    <button data-tab="lessons">
+     📚 &Ucy;&rcy;&ocy;&kcy;&icy;
+    </button>
+    <button data-tab="practice">
+     🧩 &Pcy;&rcy;&acy;&kcy;&tcy;&icy;&kcy;&acy;
+    </button>
+    <button data-tab="grammar">
+     📐 &Gcy;&rcy;&acy;&mcy;&mcy;&acy;&tcy;&icy;&kcy;&acy;
+    </button>
+    <button data-tab="plan">
+     🗓️ &Pcy;&lcy;&acy;&ncy;
+    </button>
+    <button data-tab="chat">
+     🤖 &Icy;&Icy;-&dcy;&icy;&acy;&lcy;&ocy;&gcy;
+    </button>
+    <button data-tab="diagnose">
+     🛠 &Dcy;&icy;&acy;&gcy;&ncy;&ocy;&scy;&tcy;&icy;&kcy;&acy;
+    </button>
+    <button data-tab="design">
+     🎨 &Dcy;&icy;&zcy;&acy;&jcy;&ncy;
+    </button>
+   </nav>
+   <section class="card" id="lessons">
+    <h2>
+     &Ucy;&rcy;&ocy;&kcy;&icy; A1
+    </h2>
+    <label for="lesson">
+     &Vcy;&ycy;&bcy;&iecy;&rcy;&icy;&tcy;&iecy; &tcy;&iecy;&mcy;&ucy;
+    </label>
+    <select id="lesson">
+    </select>
+    <div id="phrases">
+    </div>
+   </section>
+   <section class="card hidden" id="practice">
+    <h2>
+     &Pcy;&rcy;&acy;&kcy;&tcy;&icy;&kcy;&acy;
+    </h2>
+    <label for="practiceLesson">
+     &Ucy;&rcy;&ocy;&kcy;
+    </label>
+    <select id="practiceLesson">
+    </select>
+    <p id="practiceScore">
+    </p>
+    <p id="question">
+    </p>
+    <div class="actions" id="choices">
+    </div>
+    <p aria-live="polite" id="feedback">
+    </p>
+    <button id="next">
+     &Scy;&lcy;&iecy;&dcy;&ucy;&yucy;&shchcy;&icy;&jcy; &vcy;&ocy;&pcy;&rcy;&ocy;&scy; &rarr;
+    </button>
+   </section>
+   <section class="card hidden" id="grammar">
+    <h2>
+     &Gcy;&rcy;&acy;&mcy;&mcy;&acy;&tcy;&icy;&kcy;&acy; A1
+    </h2>
+    <label for="grammarTopic">
+     &Tcy;&iecy;&mcy;&acy;
+    </label>
+    <select id="grammarTopic">
+     <option value="articles">
+      &Acy;&rcy;&tcy;&icy;&kcy;&lcy;&icy;
+     </option>
+     <option value="cases">
+      &Pcy;&acy;&dcy;&iecy;&zhcy;&icy;
+     </option>
+     <option value="verbs">
+      &Gcy;&lcy;&acy;&gcy;&ocy;&lcy;&ycy;
+     </option>
+     <option value="order">
+      &Pcy;&ocy;&rcy;&yacy;&dcy;&ocy;&kcy; &scy;&lcy;&ocy;&vcy;
+     </option>
+    </select>
+    <p id="grammarScore">
+    </p>
+    <p id="grammarQuestion">
+    </p>
+    <div class="actions" id="grammarChoices">
+    </div>
+    <p aria-live="polite" id="grammarFeedback">
+    </p>
+    <button id="grammarNext">
+     &Scy;&lcy;&iecy;&dcy;&ucy;&yucy;&shchcy;&icy;&jcy; &vcy;&ocy;&pcy;&rcy;&ocy;&scy; &rarr;
+    </button>
+   </section>
+   <section class="card hidden" id="plan">
+    <h2>
+     &Icy;&ncy;&dcy;&icy;&vcy;&icy;&dcy;&ucy;&acy;&lcy;&softcy;&ncy;&ycy;&jcy; &pcy;&lcy;&acy;&ncy;
+    </h2>
+    <p>
+     &Pcy;&lcy;&acy;&ncy; &scy;&tcy;&rcy;&ocy;&icy;&tcy;&scy;&yacy; &ncy;&acy; &ocy;&scy;&ncy;&ocy;&vcy;&iecy; &rcy;&iecy;&zcy;&ucy;&lcy;&softcy;&tcy;&acy;&tcy;&ocy;&vcy; &gcy;&rcy;&acy;&mcy;&mcy;&acy;&tcy;&icy;&kcy;&icy;.
+    </p>
+    <label for="days">
+     &Dcy;&lcy;&icy;&tcy;&iecy;&lcy;&softcy;&ncy;&ocy;&scy;&tcy;&softcy;
+    </label>
+    <select id="days">
+     <option>
+      7
+     </option>
+     <option>
+      14
+     </option>
+     <option>
+      28
+     </option>
+    </select>
+    <button id="makePlan">
+     &Ocy;&bcy;&ncy;&ocy;&vcy;&icy;&tcy;&softcy; &pcy;&lcy;&acy;&ncy;
+    </button>
+    <div id="planItems">
+    </div>
+   </section>
+   <section class="card hidden" id="chat">
+    <h2>
+     &Icy;&Icy;-&dcy;&icy;&acy;&lcy;&ocy;&gcy;
+    </h2>
+    <label for="topic">
+     &Scy;&icy;&tcy;&ucy;&acy;&tscy;&icy;&yacy;
+    </label>
+    <select id="topic">
+     <option value="introductions">
+      &Zcy;&ncy;&acy;&kcy;&ocy;&mcy;&scy;&tcy;&vcy;&ocy;
+     </option>
+     <option value="restaurant">
+      &Rcy;&iecy;&scy;&tcy;&ocy;&rcy;&acy;&ncy;
+     </option>
+     <option value="shopping">
+      &Pcy;&ocy;&kcy;&ucy;&pcy;&kcy;&icy;
+     </option>
+     <option value="directions">
+      &Dcy;&ocy;&rcy;&ocy;&gcy;&acy;
+     </option>
+     <option value="doctor">
+      &Vcy;&rcy;&acy;&chcy;
+     </option>
+     <option value="free">
+      &Scy;&vcy;&ocy;&bcy;&ocy;&dcy;&ncy;&acy;&yacy; &bcy;&iecy;&scy;&iecy;&dcy;&acy;
+     </option>
+    </select>
+    <div aria-live="polite" id="conversation">
+    </div>
+    <label for="answer">
+     &Vcy;&acy;&shcy; &ocy;&tcy;&vcy;&iecy;&tcy; &pcy;&ocy;-&ncy;&iecy;&mcy;&iecy;&tscy;&kcy;&icy;
+    </label>
+    <textarea id="answer" placeholder="Guten Tag! Wie geht es Ihnen?"></textarea>
+    <div class="actions">
+     <button id="send">
+      &Ocy;&tcy;&pcy;&rcy;&acy;&vcy;&icy;&tcy;&softcy;
+     </button>
+     <button class="secondary" id="clear">
+      &Ncy;&ocy;&vcy;&ycy;&jcy; &dcy;&icy;&acy;&lcy;&ocy;&gcy;
+     </button>
+    </div>
+    <p aria-live="polite" id="chatStatus">
+    </p>
+   </section>
+   <section class="card hidden" id="diagnose">
+    <h2>
+     &Dcy;&icy;&acy;&gcy;&ncy;&ocy;&scy;&tcy;&icy;&kcy;&acy; &icy; &dcy;&ocy;&scy;&tcy;&ucy;&pcy;
+    </h2>
+    <label for="endpoint">
+     Cloudflare Worker URL
+    </label>
+    <input id="endpoint" type="url" value="https://deutschstart-ai.bolt-bf4.workers.dev"/>
+    <label for="access">
+     ACCESS_CODE
+    </label>
+    <input autocomplete="off" id="access" type="password"/>
+    <label class="inline">
+     <input id="remember" type="checkbox"/>
+     &Scy;&ocy;&khcy;&rcy;&acy;&ncy;&icy;&tcy;&softcy; &kcy;&ocy;&dcy; &vcy; &ecy;&tcy;&ocy;&mcy; &bcy;&rcy;&acy;&ucy;&zcy;&iecy;&rcy;&iecy;
+    </label>
+    <div class="actions">
+     <button id="saveAccess">
+      &Scy;&ocy;&khcy;&rcy;&acy;&ncy;&icy;&tcy;&softcy; &ncy;&acy;&scy;&tcy;&rcy;&ocy;&jcy;&kcy;&icy;
+     </button>
+     <button class="secondary" id="forget">
+      &Ucy;&dcy;&acy;&lcy;&icy;&tcy;&softcy; &kcy;&ocy;&dcy;
+     </button>
+     <button id="health">
+      &Pcy;&rcy;&ocy;&vcy;&iecy;&rcy;&icy;&tcy;&softcy; &scy;&iecy;&rcy;&vcy;&iecy;&rcy;
+     </button>
+     <button id="aiTest">
+      &Pcy;&rcy;&ocy;&vcy;&iecy;&rcy;&icy;&tcy;&softcy; &Icy;&Icy;
+     </button>
+     <button id="export">
+      &Scy;&kcy;&acy;&chcy;&acy;&tcy;&softcy; &zhcy;&ucy;&rcy;&ncy;&acy;&lcy;
+     </button>
+    </div>
+    <pre aria-live="polite" id="diagStatus"></pre>
+   </section>
+   <section class="card hidden" id="design">
+    <h2>
+     &Ncy;&acy;&scy;&tcy;&rcy;&ocy;&jcy;&kcy;&icy; &dcy;&icy;&zcy;&acy;&jcy;&ncy;&acy;
+    </h2>
+    <label for="accent">
+     &TScy;&vcy;&iecy;&tcy; &kcy;&ncy;&ocy;&pcy;&ocy;&kcy;
+    </label>
+    <input id="accent" type="color" value="#176b9b"/>
+    <label for="font">
+     &SHcy;&rcy;&icy;&fcy;&tcy;
+    </label>
+    <select id="font">
+     <option value="system-ui">
+      &Scy;&icy;&scy;&tcy;&iecy;&mcy;&ncy;&ycy;&jcy;
+     </option>
+     <option value="Arial">
+      Arial
+     </option>
+     <option value="Verdana">
+      Verdana
+     </option>
+     <option value="Georgia">
+      Georgia
+     </option>
+    </select>
+    <label for="size">
+     &Rcy;&acy;&zcy;&mcy;&iecy;&rcy; &shcy;&rcy;&icy;&fcy;&tcy;&acy;
+    </label>
+    <select id="size">
+     <option value="16">
+      16 px
+     </option>
+     <option value="18">
+      18 px
+     </option>
+     <option value="20">
+      20 px
+     </option>
+    </select>
+    <label for="layoutWidth">
+     &SHcy;&icy;&rcy;&icy;&ncy;&acy; &scy;&ocy;&dcy;&iecy;&rcy;&zhcy;&icy;&mcy;&ocy;&gcy;&ocy;
+    </label>
+    <select id="layoutWidth">
+     <option value="850">
+      850 px
+     </option>
+     <option value="1120">
+      1120 px
+     </option>
+     <option value="650">
+      650 px
+     </option>
+    </select>
+    <label for="layoutAlign">
+     &Vcy;&ycy;&rcy;&acy;&vcy;&ncy;&icy;&vcy;&acy;&ncy;&icy;&iecy;
+    </label>
+    <select id="layoutAlign">
+     <option value="left">
+      &Scy;&lcy;&iecy;&vcy;&acy;
+     </option>
+     <option value="center">
+      &Pcy;&ocy; &tscy;&iecy;&ncy;&tcy;&rcy;&ucy;
+     </option>
+    </select>
+    <label for="spacing">
+     &Ocy;&tcy;&scy;&tcy;&ucy;&pcy;&ycy;
+    </label>
+    <select id="spacing">
+     <option value="normal">
+      &Ocy;&bcy;&ycy;&chcy;&ncy;&ycy;&iecy;
+     </option>
+     <option value="compact">
+      &Kcy;&ocy;&mcy;&pcy;&acy;&kcy;&tcy;&ncy;&ycy;&iecy;
+     </option>
+     <option value="large">
+      &Bcy;&ocy;&lcy;&softcy;&shcy;&icy;&iecy;
+     </option>
+    </select>
+    <button id="resetDesign">
+     &Scy;&bcy;&rcy;&ocy;&scy;&icy;&tcy;&softcy;
+    </button>
+   </section>
+  </main>
+  <footer>
+   DeutschStart 3.7.1 &middot; GitHub Pages
+  </footer>
+  <script defer="" src="app.js">
+  </script>
+  <script defer="" src="learning-studio.js">
+  </script>
+  <script defer="" src="translate-popup.js">
+  </script>
+  <script defer="" src="layout-settings.js">
+  </script>
+  <script defer="" src="language-switch.js">
+  </script>
+  <script defer="" src="advanced-design.js">
+  </script>
+  <script defer="" src="design-extras.js">
+  </script>
+  <script defer="" src="section-order.js">
+  </script>
+  <script defer="" src="design-save.js">
+  </script>
+  <script defer="" src="iphone-navigation.js">
+  </script>
+  <script defer="" src="design-profiles.js">
+  </script>
+  <script defer="" src="header-nav-options.js">
+  </script>
+  <script defer="" src="diagnose-export.js">
+  </script>
+  <script defer="" src="iphone-icons-fix.js">
+  </script>
+ </body>
+</html>
