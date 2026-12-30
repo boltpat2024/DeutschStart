@@ -1,20 +1,15 @@
-# DeutschStart 3.2.0 – integriertes Frontend
+# DeutschStart 3.3.0 – Sprachschalter Deutsch / Russisch
 
-## Enthalten
-15 A1-Lektionen, Übungszähler und gespeicherter Fortschritt, Grammatik, persönlicher Lernplan, zusätzliche Unterrichtsübungen (Übersetzen, Schreiben, Hören), KI-Dialog, russisch-deutsches Übersetzungs-Popup, Audio, Diagnose, Zugangscode-Speicherung, Design-Editor inklusive Breite/Ausrichtung/Abstände, PWA-Manifest und Icons.
+**Neu:** Über der Navigation die Sprache wählen. Auswahl bleibt lokal im Browser gespeichert. Bedienoberfläche, fest hinterlegte Beschriftungen und bekannte Statusmeldungen werden ins Deutsche übertragen. Dynamisch erzeugte Beschriftungen werden ebenfalls erfasst, soweit sie im Übersetzungswörterbuch enthalten sind.
+
+**Wichtige Grenze:** Es ist keine automatische vollständige Übersetzung aller freien Texte. Unbekannte russische Erklärungstexte, freie KI-Antworten und die russischen Vokabelübersetzungen bleiben unverändert. So werden Lerninhalte nicht verfälscht. Das Wörterbuch kann in `language-switch.js` ergänzt werden.
 
 ## Installation
 1. Repository `boltpat2024/DeutschStart` sichern.
-2. **Alle Dateien aus `site/`** in das Root-Verzeichnis des GitHub-Pages-Repositories hochladen, bestehende Dateien ersetzen und `Commit changes` ausführen.
-3. `site` nicht als Unterordner hochladen. Auf `https://boltpat2024.github.io/DeutschStart/` neu laden.
-4. Alte Einzelmodule `grammar-trainer.js`, `learning-plan.js`, `design-editor.js`, `access-code.js` nicht zusätzlich in HTML laden. Die Funktionen sind bereits in `app.js` integriert.
-5. Bestehende lokale Fortschrittswerte unter `deutschstart.v3.*` bleiben erhalten. Nicht Browserdaten löschen.
+2. Alle Dateien aus `site/` ins Root des GitHub-Pages-Repositories hochladen, gleichnamige ersetzen, `Commit changes`.
+3. Browser hart neu laden. Menü `🌐 Sprache / Язык` oben wählen.
+4. Cloudflare Worker unverändert lassen. `POST /translate` wird für freie Übersetzungen weiterhin benötigt. Telegram-Bot ist weiterhin separat und nicht live eingerichtet.
 
-## Noch nicht automatisch aktiv
-- KI-Dialog benötigt den existierenden Cloudflare Worker und gültige Zugangsdaten.
-- Freie Übersetzungen benötigen den Worker-Endpunkt `POST /translate`.
-- Telegram-Erinnerungen waren bisher ein **separater Bot-Prototyp**, nicht Teil der laufenden Web-App. Für die Aktivierung sind BotFather-Token, eigener Worker, D1 und Cron/Webhook erforderlich. Kein Bot-Secret in GitHub Pages speichern.
-- Cloudflare-Worker wurde bewusst nicht ersetzt.
+**Erhalten:** Lektionen, Übungen, Grammatik, Lernplan, KI-Dialog, Diagnose, Design, Audio, Zugangscode, Übersetzungs-Popup, App-Icons und lokale Fortschrittsdaten. Alte separate Skripte nicht zusätzlich laden.
 
-## Prüfung
-JavaScript-Syntax, HTML-Verweise, eindeutige statische HTML-IDs und ZIP-Integrität geprüft. Browser-, iPhone-, Cloudflare- und Telegram-Livetests stehen aus. Quelle sind die hier verfügbaren Projektdateien, kein vollständiger Online-Klon des aktuellen GitHub-HEAD.
+**Prüfungen:** JS-Syntax, HTML-Dateiverweise, doppelte statische IDs und ZIP-Integrität. Kein vollständiger iPhone-/Backend-Livetest.
