@@ -1,0 +1,11 @@
+/* Profile layer, independent of the legacy editor's stored values */
+html[data-ds-profile] body{background:var(--dsp-background)!important;color:var(--dsp-text)!important;font-size:var(--dsp-font)!important}
+html[data-ds-profile] main,html[data-ds-profile] .container{max-width:min(100%,var(--dsp-width))!important;margin-inline:auto}
+html[data-ds-profile] .card,html[data-ds-profile] .panel,html[data-ds-profile] .dsp-editor{background:var(--dsp-surface)!important;color:var(--dsp-text)!important;border-radius:var(--dsp-radius)!important}
+html[data-ds-profile] button.primary,html[data-ds-profile] .btn-primary{background:var(--dsp-accent)!important}
+.dsp-editor{padding:18px;margin:16px 0;border:1px solid #aebdc9;box-shadow:0 5px 22px #12395b16}
+.dsp-editor h3{margin:0 0 10px}.dsp-editor label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0;flex-wrap:wrap}
+.dsp-editor input[type=number],.dsp-editor select{min-width:100px;padding:8px;border:1px solid #9baeba;border-radius:8px}
+.dsp-editor input[type=color]{width:66px;height:38px;padding:2px}.dsp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.dsp-actions button,.dsp-import{padding:10px 12px;border-radius:10px;border:1px solid #8caec8;background:#e8f3fc;color:#143956;cursor:pointer;font:600 14px system-ui}
+.dsp-import input{max-width:160px;font-size:11px}.dsp-editor #dsp-status{min-height:1.4em}
