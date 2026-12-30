@@ -1,0 +1,1 @@
+(()=>{'use strict';const id='deutschstart-modern-css';if(document.getElementById(id))return;const link=document.createElement('link');link.id=id;link.rel='stylesheet';link.href='modern-design.css?v=2.8.0';document.head.append(link)})();

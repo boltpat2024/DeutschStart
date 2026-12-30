@@ -1,0 +1,30 @@
+/* DeutschStart responsive visual layer, v2.8.0 */
+:root{--ds-ink:#18324b;--ds-muted:#5c7289;--ds-brand:#176b9b;--ds-brand-dark:#124c73;--ds-surface:#fff;--ds-bg:#eef4f9;--ds-border:#d7e3ee;--ds-shadow:0 8px 30px rgba(21,59,92,.08);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;background:var(--ds-bg);color:var(--ds-ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#153d67,#176b91);color:#fff;padding:clamp(24px,4vw,56px) max(18px,calc((100vw - 1120px)/2));}
+header h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.035em}
+header .sub{font-size:clamp(1rem,2vw,1.2rem);max-width:70ch}
+.version{display:inline-block;padding:5px 13px;border-radius:999px;background:#ffffff26;color:#fff}
+main{width:min(100% - 32px,1120px);max-width:1120px;margin:0 auto;padding:clamp(12px,2vw,26px) 0 50px}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0 20px;align-items:stretch;overflow:visible}
+nav button{flex:1 1 170px;min-width:0;white-space:normal;text-align:center}
+button{min-height:44px;padding:11px 17px;border-radius:12px;background:var(--ds-brand);color:white;font-weight:600;line-height:1.3;cursor:pointer;transition:filter .15s ease,transform .15s ease;touch-action:manipulation}
+button:hover:not(:disabled){filter:brightness(1.07)}button:active:not(:disabled){transform:scale(.985)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffbc4b;outline-offset:2px}
+button.secondary{background:#e6eff7;color:var(--ds-brand-dark)}button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:20px;padding:clamp(16px,3vw,28px);margin:14px 0;box-shadow:var(--ds-shadow);min-width:0}
+h1,h2,h3{overflow-wrap:anywhere}h2{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.3}h3{font-size:1.1rem}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select,textarea{display:block;width:100%;max-width:100%;min-height:46px;padding:11px 13px;border:1px solid #afc3d6;border-radius:12px;background:#fff;color:var(--ds-ink);font:inherit}
+textarea{min-height:110px;resize:vertical}.row,#choices,#grammarChoices,#studioActions,#scenarioActions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.row>button,#choices>button,#grammarChoices>button,#studioActions>button,#scenarioActions>button{flex:1 1 190px;white-space:normal;overflow-wrap:anywhere}
+.phrase{padding:14px 0;border-bottom:1px solid var(--ds-border)}.phrase strong,.phrase em{overflow-wrap:anywhere}
+#conversation{overflow-wrap:anywhere;max-width:100%}#progressBar{max-width:100%}
+footer{padding:20px;text-align:center;color:var(--ds-muted)}.hidden,[hidden]{display:none!important}
+#ds-design-toggle{max-width:calc(100vw - 24px)}#ds-design-panel{max-width:calc(100vw - 20px)}
+@media(min-width:1100px){main{width:min(100% - 72px,1120px)}nav button{flex:0 1 auto;min-width:165px}.card{border-radius:22px}}
+@media(max-width:700px){main{width:calc(100% - 24px);padding-top:12px}header{padding:24px 16px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}nav button{width:100%;padding:10px 8px;font-size:.93rem}.card{padding:16px;border-radius:16px;margin:10px 0}.row>button,#choices>button,#grammarChoices>button,#studioActions>button,#scenarioActions>button{flex:1 1 100%;width:100%}h1{font-size:1.8rem}}
+@media(max-width:380px){nav{grid-template-columns:1fr 1fr}nav button{font-size:.86rem}header h1{font-size:1.6rem}.card{padding:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+@media(prefers-color-scheme:dark){:root{--ds-ink:#e8f2fb;--ds-muted:#afc3d6;--ds-surface:#172b3e;--ds-bg:#0c1c2c;--ds-border:#344d64;--ds-shadow:none}body{background:var(--ds-bg);color:var(--ds-ink)}.card{background:var(--ds-surface)}input,select,textarea{background:#20384e;color:#fff;border-color:#55718a}button.secondary{background:#294b67;color:#f2f8ff}}
