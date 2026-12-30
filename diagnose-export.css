@@ -1,0 +1,3 @@
+.ds-diagnostic{margin:18px 0;padding:18px;border:1px solid #a9bed0;border-radius:16px;background:#fff;color:#17324d}
+.ds-diagnostic button{padding:10px 14px;margin:5px;border:1px solid #8caec8;border-radius:10px;background:#e5f3ff;color:#17324d;font-weight:700;cursor:pointer}
+.ds-results{max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:12px;border-radius:10px;font:12px/1.5 ui-monospace,monospace}
