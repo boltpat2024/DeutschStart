@@ -1,0 +1,20 @@
+(()=>{'use strict';const chapters=[
+['Sich vorstellen','Personalpronomen und Präsens','Ich wohne in Zürich.','Name, Herkunft und Sprachen nennen'],
+['Familie und Beruf','Artikel, Plural und Verneinung','Meine Schwester arbeitet heute.','Über Familie und Beruf sprechen'],
+['Freizeit und Hobbys','Verbposition und gern','Am Samstag spiele ich Fußball.','Hobbys und Termine beschreiben'],
+['Restaurant und Uhrzeit','Nominativ und Akkusativ','Ich bestelle einen Tee.','Bestellen und Uhrzeiten nennen'],
+['Einkaufen','Imperativ und unregelmäßige Verben','Bitte geben Sie mir ein Brot.','Preise und Mengen erfragen'],
+['Termine und Alltag','Modalverben und Satzklammer','Ich muss morgen arbeiten.','Termine vereinbaren'],
+['Einladungen','Trennbare Verben und Akkusativpronomen','Ich rufe dich morgen an.','Einladungen schreiben'],
+['Wohnen','Possessivartikel','Mein Zimmer ist hell.','Wohnungen und Gegenstände beschreiben'],
+['Vergangenes erzählen','Präteritum von sein und haben','Gestern war ich zu Hause.','Erlebnisse kurz schildern'],
+['Kommunikation','Dativpräpositionen','Ich fahre mit dem Bus.','Um Hilfe bitten'],
+['Informationen','Dativpronomen und man','Kannst du mir helfen?','Auskünfte erfragen'],
+['Arbeit und Büro','Wechselpräpositionen: Wo?','Das Buch liegt auf dem Tisch.','Orte beschreiben'],
+['Familie und Erinnerungen','Präpositionen mit Akkusativ','Das Geschenk ist für dich.','Fotos und Erinnerungen beschreiben'],
+['Lebenslauf','Perfekt mit haben und sein','Ich bin nach Hause gefahren.','Über Vergangenes sprechen'],
+['Gesundheit','Perfekt und Partizip II','Ich habe gestern trainiert.','Beschwerden schildern'],
+['Kleidung','Possessivartikel im Dativ','Der Pullover passt meiner Schwester.','Kleidung auswählen'],
+['Reisen und Wetter','Wohin? Akkusativ, Wo? Dativ','Wir fahren in die Stadt.','Reisen und Wetter beschreiben'],
+['Wegbeschreibung','und, oder, aber, denn','Ich bleibe zu Hause, denn es regnet.','Den Weg erklären']
+];function init(){const target=document.getElementById('grammar')||document.getElementById('lessons');if(!target||document.getElementById('ds-a1-overview'))return;const wrap=document.createElement('section');wrap.id='ds-a1-overview';wrap.className='ds-a1-overview';const title=document.createElement('h3');title.textContent='A1-Lernübersicht: 18 Kapitel';const desc=document.createElement('p');desc.textContent='Eigenständig formulierte Lernziele und Beispiele, thematisch am Goethe-Institut-Dokument orientiert. Die bestehenden Übungen bleiben unverändert.';const sel=document.createElement('select');sel.setAttribute('aria-label','A1-Kapitel auswählen');chapters.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${c[0]}`;sel.append(o)});const detail=document.createElement('div');detail.className='ds-a1-detail';function show(){const c=chapters[Number(sel.value)];detail.replaceChildren();for(const [label,value] of [['Grammatik',c[1]],['Beispiel',c[2]],['Lernziel',c[3]]]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));detail.append(p)}}sel.addEventListener('change',show);wrap.append(title,desc,sel,detail);target.append(wrap);show()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
